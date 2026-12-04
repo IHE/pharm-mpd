@@ -35,12 +35,20 @@ A `subscription-notification` `Bundle` can look like more than sending a prescri
 * **It is complete.** The order items travel with the patient, the prescriber and the medication, each included once, so the Receiver can act without calling back the Placer.
 * **It scales with the deployment.** The same content works point-to-point, through a hub that forwards orders, with several Receivers, or with an explicit subscription when a Receiver wants to choose what it receives.
 
-The overhead is one `SubscriptionStatus` entry and a `fullUrl` per entry. The simpler alternatives each fall short as soon as orders have several items, change over time, or pass through more than one system:
-* sending a FHIR `Document` (`Bundle` of type `document`). A prescription submission is not a document: it has no attestation or composition semantics, and its content is expected to change status over time.
-* placing related resources as `contained` resources inside the `MedicationRequest`. A contained resource can only be referenced from within the resource that contains it, so in an order with several order items, each `MedicationRequest` would carry its own copy of the same `Patient` and prescriber. In the Order Bundle Option, these resources are entries of the `Bundle`, included once and referenced by all order items.
-* `Bundle` of type `collection` or `transaction`. A `transaction` would ask the Receiver to persist the resources as sent, and a `collection` has no defined processing semantics.
-* a FHIR message (`Bundle` of type `message` with a `MessageHeader`). Each profile would have to define its own events and response handling, which the subscription framework already provides and on which COW builds.
-* one RESTful `create` per order item. This remains available as the [Single Order Option](#single-order-option) for simple cases, but an order with several items then arrives in parts, with no single exchange the Receiver can accept or refuse as a whole.
+The overhead is one `SubscriptionStatus` entry and a `fullUrl` per entry.
+
+Other approaches may come to mind. They are not options of this transaction, but implementers may meet them or consider them, so Table X:Y.Z.1-1 says where each one fits and what to know before using it to submit orders. Sending each order item with its own RESTful `create` is not in the table: it is the [Single Order Option](#single-order-option), with which an order with several items arrives in parts.
+
+**Table X:Y.Z.1-1: Other approaches to submitting an order**
+
+| Approach | Where it fits | What to know when submitting orders |
+|----------|---------------|-------------------------------------|
+| FHIR `Document` (`Bundle` of type `document`) | A fixed, attested record that is kept as is, such as a summary to archive or to share | An order changes status after it is sent, and each change would be a new document. The `Composition` and the attestation add work but do not help the Receiver act on the order, and a document is meant to be stored, not processed. |
+| `contained` resources in the `MedicationRequest` | A resource that has no identity outside the order, such as a medication compounded for that order | A contained resource can only be referenced from the resource that contains it. In an order with several order items, each `MedicationRequest` carries its own copy of the `Patient` and the prescriber, and nothing in the exchange shows that the copies are the same resource. |
+| `Bundle` of type `transaction` | Writing a set of resources to one FHIR server, all or nothing | It asks the Receiver to store the resources as sent. The Receiver is not free to validate, route or forward the order, so it does not work when the Receiver is a hub or a gateway. |
+| `Bundle` of type `collection` | Grouping resources for transport or display, when no processing is expected | It has no defined meaning for the Receiver: whether to create, update or ignore each resource is left to agreement between the parties. |
+| FHIR message (`Bundle` of type `message` with a `MessageHeader`) | Deployments that already use FHIR messaging | Each event and its response has to be defined by the profile that uses it. The subscription framework already provides this, and COW builds on it. The order content is the same, so a gateway can convert between the two. |
+{:.table-bordered}
 
 ### X:Y.Z.2 Actor Roles
 
