@@ -14,6 +14,7 @@
 
 ### Known issues
   - PHARM-6: a Task may be needed mainly once the order is sent for fulfillment, not necessarily when it is submitted. Whether that step needs its own transaction or option, and whether the COW Coordination Task can be included in the Order Bundle (to be confirmed with HL7 COW), is open
+  - PHARM-6: whether an update is limited to status changes, with a change of content made by cancelling the order item and creating a new one (linked by `priorPrescription`), is open
   - Requests by other actors to change or cancel an order are not yet covered
   - No test plan - it will be added in a future edition
 

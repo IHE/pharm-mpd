@@ -114,6 +114,8 @@ Only the author of an order - the [Medication Order Placer](actors-transactions.
 
 Cancellation by the Placer is an update of the order with `status` = `cancelled`. An update with `status` = `entered-in-error` has the same expected outcome for the Receiver as a cancellation, and the Receiver SHALL handle it accordingly: it stops further processing of the order.
 
+> **Open issue:** whether an update should be limited to changes of `status` (for example `cancelled`, `entered-in-error`, `on-hold`), with a change of content (medication, dose, quantity, duration) made by cancelling the order item and creating a new one with a new `identifier` that references the cancelled one in `priorPrescription`. A signed prescription is usually not changed once issued, and an order item may already have been dispensed. Whether replacing one order item of a multi-line order also creates a new prescription (a new `groupIdentifier`) is also to be decided.
+
 ##### X:Y.Z.4.1.3 Expected Actions
 
 Upon receiving the request, the [Medication Order Receiver](actors-transactions.html#order-receiver) SHALL validate it and respond as described in [the response message](#response). If the request is valid, the Receiver stores the order, forwards it, or both, according to its role in the deployment.
