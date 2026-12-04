@@ -24,10 +24,23 @@ This transaction does not cover:
 * **Sending a `Task` that asks the Receiver to execute the order.** A `Task` may be needed mainly once the order is sent for fulfillment, and not necessarily when it is submitted. This is an open issue (see the [Order Bundle Option](#order-bundle-option)).
 * **The workflow context for executing an order**, such as current or previous dispenses. This transaction submits an order. It does not convey everything needed to execute a workflow.
 
-The [Order Bundle Option](#order-bundle-option) is preferred over other technical approaches:
+<a name="why-notification"> </a>
+
+**Why a `subscription-notification` Bundle?**
+
+A `subscription-notification` `Bundle` can look like more than sending a prescription needs. It is in fact the simplest way FHIR offers to say "here is an event you are expected to receive":
+* **It expresses an agreement, not extra machinery.** The Bundle means that a subscription exists, and it is usually implicit: the Receiver has agreed, by configuration or by contract, to receive the orders addressed to it. No `Subscription` resource has to be created or managed. The `SubscriptionStatus` entry only says which event this is and which order it is about.
+* **It is the envelope of HL7 COW.** [Clinical Order Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/) uses this Bundle for clinical orders in general, not only medication. Following it gives implementers one pattern for all orders. It also allows the fulfillment step, with a COW `Task`, to be added later without changing how orders are sent.
+* **It carries change over time.** An order is created, updated, put on hold and cancelled. Each change is one more notification of the same order, with the same identifiers. This is what the envelope is designed for.
+* **It is complete.** The order items travel with the patient, the prescriber and the medication, each included once, so the Receiver can act without calling back the Placer.
+* **It scales with the deployment.** The same content works point-to-point, through a hub that forwards orders, with several Receivers, or with an explicit subscription when a Receiver wants to choose what it receives.
+
+The overhead is one `SubscriptionStatus` entry and a `fullUrl` per entry. The simpler alternatives each fall short as soon as orders have several items, change over time, or pass through more than one system:
 * sending a FHIR `Document` (`Bundle` of type `document`). A prescription submission is not a document: it has no attestation or composition semantics, and its content is expected to change status over time.
 * placing related resources as `contained` resources inside the `MedicationRequest`. A contained resource can only be referenced from within the resource that contains it, so in an order with several order items, each `MedicationRequest` would carry its own copy of the same `Patient` and prescriber. In the Order Bundle Option, these resources are entries of the `Bundle`, included once and referenced by all order items.
 * `Bundle` of type `collection` or `transaction`. A `transaction` would ask the Receiver to persist the resources as sent, and a `collection` has no defined processing semantics.
+* a FHIR message (`Bundle` of type `message` with a `MessageHeader`). Each profile would have to define its own events and response handling, which the subscription framework already provides and on which COW builds.
+* one RESTful `create` per order item. This remains available as the [Single Order Option](#single-order-option) for simple cases, but an order with several items then arrives in parts, with no single exchange the Receiver can accept or refuse as a whole.
 
 ### X:Y.Z.2 Actor Roles
 
