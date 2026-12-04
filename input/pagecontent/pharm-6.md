@@ -21,7 +21,7 @@ The [Medication Order Placer](actors-transactions.html#order-placer) and the [Me
 
 This transaction does not cover:
 * **Requests by another party to change or cancel an order** (for example a pharmacist asking the prescriber to cancel an order). These are not updates by the author and will be handled separately.
-* **Sending a `Task` that asks the Receiver to execute the order.** This may be revisited later.
+* **Sending a `Task` that asks the Receiver to execute the order.** A `Task` may be needed mainly once the order is sent for fulfillment, and not necessarily when it is submitted. This is an open issue (see the [Order Bundle Option](#order-bundle-option)).
 * **The workflow context for executing an order**, such as current or previous dispenses. This transaction submits an order. It does not convey everything needed to execute a workflow.
 
 The [Order Bundle Option](#order-bundle-option) is preferred over other technical approaches:
@@ -87,7 +87,7 @@ Resources referenced by the order items SHOULD be included as entries of the `Bu
 
 The `SubscriptionStatus.notificationEvent.focus` references the main resource of the notification: the `RequestOrchestration` when one is included; otherwise a `MedicationRequest`, with the other order items referenced in `additionalContext`. When the `Bundle` includes a `Task`, the focus is the `Task`, in line with COW.
 
-> **Open issue:** whether the COW Coordination Task can be included in the `Bundle` is to be confirmed with HL7 COW. Until then, a `Task` MAY be included, and the Receiver SHALL NOT require one.
+> **Open issue:** a `Task` may be needed mainly once the order is sent for fulfillment (for example to a dispenser), and not necessarily when the order is submitted. Whether sending an order for fulfillment, with the COW Coordination Task, needs its own transaction or option is to be decided, and whether the COW Coordination Task can be included in this `Bundle` is to be confirmed with HL7 COW. Until then, a `Task` MAY be included, and the Receiver SHALL NOT require one.
 
 For FHIR R4 implementations, the equivalent structure is the COW [Subscription Notification](https://build.fhir.org/ig/HL7/fhir-cow-ig/StructureDefinition-cow-subscription-notification.html) Bundle, which is based on the Subscriptions R5 Backport.
 
@@ -122,7 +122,7 @@ The Medication Order Receiver:
 * SHALL NOT change the content of the received order. Changes to an order are made by its author.
 * SHOULD treat order items received in the same `Bundle`, or sharing a `groupIdentifier`, as belonging to the same order;
 * SHALL process an update of a previously received order (same business `identifier`) as a new version of that order, and not as a new order;
-* MAY create its own `Task` to track the execution of the order. Where that `Task` is hosted is a deployment choice that this profile does not constrain.
+* MAY create its own `Task` to track the execution of the order, for example when the order is sent for fulfillment. Where that `Task` is hosted is a deployment choice that this profile does not constrain.
 
 <a name="response"> </a>
 
