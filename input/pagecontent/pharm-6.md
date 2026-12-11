@@ -168,7 +168,9 @@ On error, the Receiver SHALL return an appropriate `4xx` or `5xx` HTTP status co
 
 ##### X:Y.Z.4.2.3 Expected Actions
 
-Upon receiving the response, the [Medication Order Placer](actors-transactions.html#order-placer) can persist the `id` and version assigned by the Receiver (Single Order Option). It can also trigger issue resolution if needed.
+Upon receiving the response to a `create` (Single Order Option), the [Medication Order Placer](actors-transactions.html#order-placer) SHALL keep the `id` assigned by the Receiver, because it needs it to update or cancel the order (`PUT /MedicationRequest/[id]`). It can also keep the version assigned by the Receiver.
+
+On an error response, the Placer can trigger issue resolution.
 
 ### X:Y.Z.5 CapabilityStatement Resource
 
