@@ -25,7 +25,7 @@ Usage: #definition
 * description = "The CapabililtyStatement for the [Order Receiver Actor](actors-transactions.html#order-receiver) expresses the compliance requirements for systems implementing the actor."
 * jurisdiction = $m49.htm#001
 * kind = #requirements
-* fhirVersion = #4.0.1
+* fhirVersion = #5.0.0
 * format[0] = #application/fhir+xml
 * format[+] = #application/fhir+json
 * rest
