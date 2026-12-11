@@ -1,0 +1,129 @@
+# ihe.pharm.mpd#1.0.0-comment-3: Medication Prescription and Dispense (MPD)(en)
+
+## Pages
+
+* [IHE MPD (Medication Prescription and Dispense)](en/index.md)
+* [PHARM-7: Retrieve Medication Orders](en/pharm-7.md)
+* [Downloads](en/downloads.md)
+* [Error Codes](en/error_codes.md)
+* [PHARM-6: Submit Medication Order](en/pharm-6.md)
+* [How to read this publication](en/howtoread.md)
+* [Actors and Transactions Overview](en/actors-transactions.md)
+* [Medication Concepts](en/medication-concepts.md)
+* [Glossary](en/glossary.md)
+* [Test Plan](en/testplan.md)
+* [Actor Options](en/actors-options.md)
+* [Volume 2](en/volume-2.md)
+* [Use Cases and Patterns](en/usecases.md)
+* [Actor grouping examples](en/actor-grouping-examples.md)
+* [Artifacts Summary](en/artifacts.md)
+* [Single- and multiline prescriptions](en/grouping.md)
+* [Data Models](en/data-models.md)
+* [PHARM-9: Retrieve Medication Dispenses](en/pharm-9.md)
+* [Usage Examples](en/usage-examples.md)
+* [Changes and issues in this version](en/changes.md)
+* [Volume 1](en/volume-1.md)
+* [PHARM-8: Submit Medication Dispense](en/pharm-8.md)
+
+## Resources
+
+### Logicals
+
+* [Device (model)](en/StructureDefinition-DeviceBasic.md)
+* [Dosaging (model)](en/StructureDefinition-DosagingInformation.md)
+* [Medication dispense (model)](en/StructureDefinition-IHEMedicationDispenseModel.md)
+* [Medication order (model)](en/StructureDefinition-IHEMedicationOrderModel.md)
+* [Medication order - multiline (model)](en/StructureDefinition-IHEMultilineOrder.md)
+* [Medicinal product (model)](en/StructureDefinition-MedicinalProductModel.md)
+* [Organization (model)](en/StructureDefinition-OrganizationBasic.md)
+* [Patient (model)](en/StructureDefinition-PatientBasic.md)
+* [Practitioner (model)](en/StructureDefinition-PractitionerBasic.md)
+* [Practitioner role (model)](en/StructureDefinition-PractitionerRoleBasic.md)
+* [Related person (model)](en/StructureDefinition-RelatedPersonBasic.md)
+
+### Resource Profiles
+
+* [IHE Medication](en/StructureDefinition-IHEMedication.md)
+* [IHE Medication Dispense](en/StructureDefinition-IHEMedicationDispense.md)
+* [IHE Medication Order](en/StructureDefinition-IHEMedicationOrder.md)
+* [Medication Order Notification Bundle](en/StructureDefinition-IHEMedicationOrderNotificationBundle.md)
+* [Medication Order Notification Status](en/StructureDefinition-IHEMedicationOrderNotificationStatus.md)
+
+### Extensions
+
+* [Medication - Characteristic](en/StructureDefinition-ihe-ext-medication-characteristic.md)
+* [Medication - Classification](en/StructureDefinition-ihe-ext-medication-classification.md)
+* [Medication - Device](en/StructureDefinition-ihe-ext-medication-device.md)
+* [Medication - Ingredient role](en/StructureDefinition-ihe-ext-medication-ingredient-role.md)
+* [Medication - Product Name](en/StructureDefinition-ihe-ext-medication-productname.md)
+* [Medication - Size of Item](en/StructureDefinition-ihe-ext-medication-sizeofitem.md)
+* [Medication - Strength substance](en/StructureDefinition-ihe-ext-medication-strengthsubstance.md)
+* [Medication - Strength type](en/StructureDefinition-ihe-ext-medication-strengthtype.md)
+* [Medication - Unit of presentation](en/StructureDefinition-ihe-ext-medication-unitofpresentation.md)
+* [MedicationRequest - Prescribed Quantity](en/StructureDefinition-ihe-ext-medicationrequest-prescribedQuantity.md)
+* [Off-label use](en/StructureDefinition-ihe-ext-offLabel.md)
+
+### ActorDefinitions
+
+* [IHE MPD Dispense Consumer](en/ActorDefinition-IHE.MPD.DispenseConsumer.md)
+* [IHE MPD Dispense Receiver](en/ActorDefinition-IHE.MPD.DispenseReceiver.md)
+* [IHE MPD Dispense Reporter](en/ActorDefinition-IHE.MPD.DispenseReporter.md)
+* [IHE MPD Dispense Responder](en/ActorDefinition-IHE.MPD.DispenseResponder.md)
+* [IHE MPD Order Consumer](en/ActorDefinition-IHE.MPD.OrderConsumer.md)
+* [IHE MPD Order Placer](en/ActorDefinition-IHE.MPD.OrderPlacer.md)
+* [IHE MPD Order Receiver](en/ActorDefinition-IHE.MPD.OrderReceiver.md)
+* [IHE MPD Order Responder](en/ActorDefinition-IHE.MPD.OrderResponder.md)
+
+### CapabilityStatements
+
+* [IHE MPD Dispense Consumer Actor](en/CapabilityStatement-IHE.MPD.DispenseConsumerCS.md)
+* [IHE MPD Dispense Receiver Actor (server)](en/CapabilityStatement-IHE.MPD.DispenseReceiverCS.md)
+* [IHE MPD Dispense Reporter Actor (server)](en/CapabilityStatement-IHE.MPD.DispenseReporterCS.md)
+* [IHE MPD Dispense Responder Actor (server)](en/CapabilityStatement-IHE.MPD.DispenseResponderCS.md)
+* [IHE MPD Order Consumer Actor](en/CapabilityStatement-IHE.MPD.OrderConsumerCS.md)
+* [IHE MPD Order Placer Actor](en/CapabilityStatement-IHE.MPD.OrderPlacerCS.md)
+* [IHE MPD Order Receiver Actor (server)](en/CapabilityStatement-IHE.MPD.OrderReceiverCS.md)
+* [IHE MPD Order Responder Actor (server)](en/CapabilityStatement-IHE.MPD.OrderResponderCS.md)
+
+### ImplementationGuides
+
+* [Medication Prescription and Dispense (MPD)](en/ImplementationGuide-ihe.pharm.mpd.md)
+
+### SearchParameters
+
+* [ActivityResource](en/SearchParameter-activity-resource.md)
+* [GroupOrIdentifier](en/SearchParameter-group-or-identifier.md)
+
+### Examples
+
+* [200-multiitem-prescription-without-orchestration (Bundle)](en/Bundle-200-multiitem-prescription-without-orchestration.md)
+* [pharm6-notification-cancel (Bundle)](en/Bundle-pharm6-notification-cancel.md)
+* [pharm6-notification-multi-line (Bundle)](en/Bundle-pharm6-notification-multi-line.md)
+* [pharm6-notification-orchestration (Bundle)](en/Bundle-pharm6-notification-orchestration.md)
+* [pharm6-notification-single-line (Bundle)](en/Bundle-pharm6-notification-single-line.md)
+* [pharm6-notification-update (Bundle)](en/Bundle-pharm6-notification-update.md)
+* [01A-Cefuroxime1500GenericExplicit (Medication)](en/Medication-01A-Cefuroxime1500GenericExplicit.md)
+* [01B-Cefuroxime1500GenericConcept (Medication)](en/Medication-01B-Cefuroxime1500GenericConcept.md)
+* [01C-Cefuroxime1500Branded (Medication)](en/Medication-01C-Cefuroxime1500Branded.md)
+* [01D-Cefuroxime750Branded (Medication)](en/Medication-01D-Cefuroxime750Branded.md)
+* [02A-ClotrimazoleCanifugCremolum (Medication)](en/Medication-02A-ClotrimazoleCanifugCremolum.md)
+* [02A1-CanifugCremolumCreamItem (Medication)](en/Medication-02A1-CanifugCremolumCreamItem.md)
+* [02A2-CanifugCremolumPessaryItem (Medication)](en/Medication-02A2-CanifugCremolumPessaryItem.md)
+* [03B-VitaminBComplexBranded (Medication)](en/Medication-03B-VitaminBComplexBranded.md)
+* [04-FirmagonBranded (Medication)](en/Medication-04-FirmagonBranded.md)
+* [05A-Tilidin-Branded (Medication)](en/Medication-05A-Tilidin-Branded.md)
+* [10-dispense-1 (MedicationDispense)](en/MedicationDispense-10-dispense-1.md)
+* [10-dispense-2 (MedicationDispense)](en/MedicationDispense-10-dispense-2.md)
+* [300-dispense-for-2-requests (MedicationDispense)](en/MedicationDispense-300-dispense-for-2-requests.md)
+* [10-prescription-cefuroxime-singleline (MedicationRequest)](en/MedicationRequest-10-prescription-cefuroxime-singleline.md)
+* [100-3-medication-prescription-request1 (MedicationRequest)](en/MedicationRequest-100-3-medication-prescription-request1.md)
+* [100-3-medication-prescription-request2 (MedicationRequest)](en/MedicationRequest-100-3-medication-prescription-request2.md)
+* [100-3-medication-prescription-request3 (MedicationRequest)](en/MedicationRequest-100-3-medication-prescription-request3.md)
+* [Dr Ärztin Private Practice (Organization)](en/Organization-organization1.md)
+* [Su-Bin Pharmacy B (Organization)](en/Organization-organization2.md)
+* [patient1 (Patient)](en/Patient-patient1.md)
+* [patient2 (Patient)](en/Patient-patient2.md)
+* [practitioner1 (Practitioner)](en/Practitioner-practitioner1.md)
+* [practitioner2 (Practitioner)](en/Practitioner-practitioner2.md)
+* [doctor1 (PractitionerRole)](en/PractitionerRole-doctor1.md)
+* [pharmacist1 (PractitionerRole)](en/PractitionerRole-pharmacist1.md)

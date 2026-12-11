@@ -1,0 +1,31 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "2adaca02-a28c-4819-ac0b-c02f0c6c68ce-38",
+  "url" : "http://hl7.org/fhir/comparison/ValueSet/2adaca02-a28c-4819-ac0b-c02f0c6c68ce-38",
+  "name" : "UnionConditionProblemDiagnosisCodesAndConditionProblemDiagnosisCodes",
+  "title" : "Union of Condition/Problem/Diagnosis Codes And Condition/Problem/Diagnosis Codes",
+  "status" : "draft",
+  "date" : "2026-12-11T21:38:52+00:00",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
+      "code" : "001",
+      "display" : "World"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "filter" : [{
+        "property" : "concept",
+        "op" : "is-a",
+        "value" : "404684003"
+      }]
+    },
+    {
+      "concept" : [{
+        "code" : "160245001",
+        "display" : "No current problems or disability"
+      }]
+    }]
+  }
+}
