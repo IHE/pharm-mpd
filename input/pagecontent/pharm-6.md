@@ -101,7 +101,7 @@ The `Bundle`:
 * SHALL contain one or more order items, as [MedicationOrder](StructureDefinition-IHEMedicationOrder.html) entries;
 * SHALL contain the `Patient` who is the subject of the order;
 * SHOULD contain the prescriber (`Practitioner` / `PractitionerRole`) and the `Medication` resources referenced by the order items;
-* MAY contain a `RequestOrchestration` that coordinates the order items, for example when they must start together. The shared `groupIdentifier` may be sufficient to keep the order items of an order together;
+* MAY contain a `RequestOrchestration` that coordinates the order items, for example when they must start together. The shared `groupIdentifier` may be sufficient to keep the order items of an order together (see the [example with a `RequestOrchestration`](Bundle-pharm6-notification-orchestration.html));
 * MAY contain other resources referenced by the order items, for example supporting information (`Condition`, `Observation`), `Coverage` or `Organization`.
 
 Resources referenced by the order items SHOULD be included as entries of the `Bundle`, so that the Receiver can process the order without resolving references back to the Placer. Resources shared by several order items, such as the `Patient` and the prescriber, SHOULD NOT be conveyed as `contained` resources in the `MedicationRequest`. Each entry SHALL have a `fullUrl`. References between entries SHALL resolve to the `fullUrl` of the referenced entry.
@@ -130,7 +130,7 @@ For an order with multiple order items, each order item is sent as a separate in
 
 Only the author of an order - the [Medication Order Placer](actors-transactions.html#order-placer) that issued it - updates it with this transaction.
 
-* **Order Bundle Option:** the Placer sends a new notification `Bundle` that contains the updated order items, with the same business `identifier` and `groupIdentifier` as the original.
+* **Order Bundle Option:** the Placer sends a new notification `Bundle` that contains the updated order items, with the same business `identifier` and `groupIdentifier` as the original. See the examples of an [update](Bundle-pharm6-notification-update.html) and a [cancellation](Bundle-pharm6-notification-cancel.html).
 * **Single Order Option:** the Placer sends each updated order item (`MedicationRequest`) using `update`.
 
 Cancellation by the Placer is an update of the order with `status` = `cancelled`. An update with `status` = `entered-in-error` has the same expected outcome for the Receiver as a cancellation, and the Receiver SHALL handle it accordingly: it stops further processing of the order.
