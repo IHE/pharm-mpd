@@ -86,7 +86,7 @@ The [Medication Order Placer](actors-transactions.html#order-placer) sends this 
 
 The content type of the HTTP body SHALL be either `application/fhir+json` or `application/fhir+xml`.
 
-The [Medication Order Placer](actors-transactions.html#order-placer) SHALL ensure the order is consistent and actionable for its stated `intent` and `status` before sending.
+The `intent` and `status` of each order item tell the Receiver whether it can act on it. An order item with `intent` = `order` and `status` = `active` is expected to be complete enough to be executed. A proposal, a plan or an order item with `status` = `draft` may be incomplete, and the Receiver is not expected to execute it.
 
 The semantics of each order item are captured in the [MedicationOrderModel](StructureDefinition-IHEMedicationOrderModel.html), and for orders with multiple order items in the [Multiline Order Model](StructureDefinition-IHEMultilineOrder.html). The technical representation of each order item is the [MedicationOrder](StructureDefinition-IHEMedicationOrder.html) profile.
 
