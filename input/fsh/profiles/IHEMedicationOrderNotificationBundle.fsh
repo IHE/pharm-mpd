@@ -40,3 +40,20 @@ Description: "Bundle for the Order Bundle Option of Submit Medication Order [PHA
 * entry[patient].resource only Patient
 * entry[task] ^short = "Coordination Task, when the Placer includes one (open issue: to be confirmed with HL7 COW)"
 * entry[task].resource only Task
+* obeys mpd-notification-1 and mpd-notification-2 and mpd-notification-3
+
+
+Invariant: mpd-notification-1
+Description: "The first entry is the notification status (SubscriptionStatus)."
+Severity: #error
+Expression: "entry.first().resource is SubscriptionStatus"
+
+Invariant: mpd-notification-2
+Description: "The focus of the notification is the Task when the Bundle includes one; otherwise the RequestOrchestration when the Bundle includes one; otherwise a MedicationRequest."
+Severity: #error
+Expression: "(entry.resource.ofType(Task).exists() implies entry.first().resource.notificationEvent.focus.all(resolve() is Task)) and ((entry.resource.ofType(Task).empty() and entry.resource.ofType(RequestOrchestration).exists()) implies entry.first().resource.notificationEvent.focus.all(resolve() is RequestOrchestration)) and ((entry.resource.ofType(Task).empty() and entry.resource.ofType(RequestOrchestration).empty()) implies entry.first().resource.notificationEvent.focus.all(resolve() is MedicationRequest))"
+
+Invariant: mpd-notification-3
+Description: "The subject of each order item is the Patient included in the Bundle."
+Severity: #error
+Expression: "entry.resource.ofType(MedicationRequest).all(subject.resolve() is Patient)"
