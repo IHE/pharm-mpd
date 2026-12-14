@@ -38,7 +38,7 @@ Description: "Bundle for the Order Bundle Option of Submit Medication Order [PHA
 * entry[orchestration].resource only RequestOrchestration
 * entry[patient] ^short = "The subject of the order"
 * entry[patient].resource only Patient
-* entry[task] ^short = "Coordination Task, when the Placer includes one (open issue: to be confirmed with HL7 COW)"
+* entry[task] ^short = "Optional coordination Task (e.g. the COW Coordination Task); the Receiver does not require one"
 * entry[task].resource only Task
 * obeys mpd-notification-1 and mpd-notification-2 and mpd-notification-3
 
