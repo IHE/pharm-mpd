@@ -1,8 +1,10 @@
+This section corresponds to transaction [PHARM-6] of the IHE Technical Framework. Transaction [PHARM-6] is used by the [Medication Order Placer](actors-transactions.html#order-placer) and the [Medication Order Receiver](actors-transactions.html#order-receiver) actors. The Submit Medication Order [PHARM-6] transaction is used by the author of a medication order to send a new or updated order - typically a prescription - to a receiving system.
+
 ### X:Y.Z.1 Scope
 
-The [Medication Order Placer](actors-transactions.html#order-placer) uses this transaction [PHARM-6] to send a new or updated medication order, with one or more order items, to the [Medication Order Receiver](actors-transactions.html#order-receiver). Each order item is a `MedicationRequest`.
+The Submit Medication Order [PHARM-6] transaction passes a medication order, consisting of one or more order items, from a [Medication Order Placer](actors-transactions.html#order-placer) to a [Medication Order Receiver](actors-transactions.html#order-receiver). Each order item is a `MedicationRequest`.
 
-An order has one or more order items. Items of the same order share a `groupIdentifier` and can be coordinated by a `RequestOrchestration`. An order may be a proposal, a plan or a draft, may not yet be validated, and may update or cancel an earlier order from the same Placer (see [Updates and cancellation](#updates-and-cancellation)).
+Items of the same order share a `groupIdentifier` and can be coordinated by a `RequestOrchestration`. An order may be a proposal, a plan or a draft, may not yet be validated, and may update or cancel an earlier order from the same Placer (see [Updates and cancellation](#updates-and-cancellation)).
 
 The transaction can be implemented in two ways, each defined as an actor option:
 
@@ -21,7 +23,7 @@ This transaction does not cover:
 
 <a name="why-notification"> </a>
 
-**Why a `subscription-notification` Bundle?**
+#### X:Y.Z.1.1 Why a `subscription-notification` Bundle?
 
 A `subscription-notification` `Bundle` can look like more than sending a prescription needs. It is in fact the simplest way FHIR offers to say "here is an event you are expected to receive":
 * **It expresses an agreement, not extra machinery.** The Bundle means that a subscription exists, and it is usually implicit: the Receiver has agreed, by configuration or by contract, to receive the orders addressed to it. No `Subscription` resource has to be created or managed. The `SubscriptionStatus` entry only says which event this is and which order it is about.
@@ -87,7 +89,7 @@ The semantics of each order item are captured in the [MedicationOrderModel](Stru
 
 <a name="order-bundle-option"> </a>
 
-###### Order Bundle Option
+###### X:Y.Z.4.1.2.1 Order Bundle Option
 
 If the [Medication Order Placer](actors-transactions.html#order-placer) supports the Order Bundle Option, it SHALL be able to submit a medication order by sending a `Bundle` conforming to the [Medication Order Notification Bundle](StructureDefinition-IHEMedicationOrderNotificationBundle.html) profile, using HTTP `POST` to the Receiver's notification endpoint. The notification endpoint is either the `Subscription.endpoint` of an explicit subscription, or an endpoint agreed between the parties when the subscription is implicit.
 
@@ -111,7 +113,7 @@ For FHIR R4 implementations, the equivalent structure is the COW [Subscription N
 
 <a name="single-order-option"> </a>
 
-###### Single Order Option
+###### X:Y.Z.4.1.2.2 Single Order Option
 
 If the [Medication Order Placer](actors-transactions.html#order-placer) supports the Single Order Option, it SHALL be able to submit a single `MedicationRequest` conforming to the [MedicationOrder](StructureDefinition-IHEMedicationOrder.html) profile:
 * a new order using HTTP `POST` to the `/MedicationRequest` endpoint (`create`);
@@ -123,7 +125,7 @@ For an order with multiple order items, each order item is sent as a separate in
 
 <a name="updates-and-cancellation"> </a>
 
-###### Updates and cancellation
+###### X:Y.Z.4.1.2.3 Updates and cancellation
 
 Only the author of an order - the [Medication Order Placer](actors-transactions.html#order-placer) that issued it - updates it with this transaction.
 
@@ -146,7 +148,7 @@ The Medication Order Receiver:
 
 <a name="response"> </a>
 
-#### X:Y.Z.4.2 Submit Medication Order Response
+#### X:Y.Z.4.2 Submit Medication Order Response Message
 
 ##### X:Y.Z.4.2.1 Trigger Events
 
@@ -171,17 +173,17 @@ Upon receiving the response to a `create` (Single Order Option), the [Medication
 
 On an error response, the Placer can trigger issue resolution.
 
-### X:Y.Z.5 CapabilityStatement Resource
+#### X:Y.Z.4.3 CapabilityStatement Resource
 
 * Requirements CapabilityStatement for the [Medication Order Placer](CapabilityStatement-IHE.MPD.OrderPlacerCS.html)
 * Requirements CapabilityStatement for the [Medication Order Receiver](CapabilityStatement-IHE.MPD.OrderReceiverCS.html)
 
-### X:Y.Z.6 Security Considerations
+### X:Y.Z.5 Security Considerations
 
 Orders contain personal health information. Implementations are expected to use secure transport and to authenticate and authorize the communicating systems. For example, they can use [ATNA](https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html) Secure Node / Secure Application together with [IUA](https://profiles.ihe.net/ITI/IUA/index.html) or [SMART Backend Services](http://hl7.org/fhir/smart-app-launch/backend-services.html).
 
 When the Order Bundle Option is used with an explicit subscription, the authorization considerations of the [R5 Subscriptions Framework](http://hl7.org/fhir/R5/subscriptions.html) apply.
 
-#### X:Y.Z.6.1 Security Audit Considerations
+#### X:Y.Z.5.1 Security Audit Considerations
 
 When grouped with ATNA Secure Application or Secure Node, the Medication Order Placer and Medication Order Receiver SHALL be able to record an audit event for each order submitted or received. The [Basic Audit Log Patterns (BALP)](https://profiles.ihe.net/ITI/BALP/) Create and Update patterns are suitable for this purpose.
