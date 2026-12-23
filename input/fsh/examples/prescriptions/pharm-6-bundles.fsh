@@ -8,7 +8,7 @@ Description: "PHARM-6 Order Bundle Option: an order with a single order item, se
 * timestamp = "2026-10-22T10:00:00+02:00"
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4d01"
 * entry[=].resource = pharm6-status-single-line
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/10-prescription-cefuroxime-singleline"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e01"
 * entry[=].resource = 10-prescription-cefuroxime-singleline
 * entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
 * entry[=].resource = patient1
@@ -25,7 +25,7 @@ Usage: #inline
 * eventsSinceSubscriptionStart = "1"
 * notificationEvent[0].eventNumber = "1"
 * notificationEvent[0].timestamp = "2026-10-22T10:00:00+02:00"
-* notificationEvent[0].focus = Reference(http://example.org/fhir/MedicationRequest/10-prescription-cefuroxime-singleline)
+* notificationEvent[0].focus = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e01)
 * subscription.identifier.system = "http://example.org/order-subscriptions"
 * subscription.identifier.value = "pharmacy-orders"
 
@@ -64,12 +64,12 @@ Usage: #inline
 Instance: pharm6-notification-update
 InstanceOf: IHEMedicationOrderNotificationBundle
 Usage: #example
-Description: "PHARM-6 Order Bundle Option: an update of the single-line order, which the prescriber puts on hold. The order item keeps its fullUrl, id and identifier; only its status changes."
+Description: "PHARM-6 Order Bundle Option: an update of the single-line order, which the prescriber puts on hold. The order item keeps its id and identifier; only its status changes. Each version has its own fullUrl."
 * type = #subscription-notification
 * timestamp = "2026-10-23T09:00:00+02:00"
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4d03"
 * entry[=].resource = pharm6-status-update
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/10-prescription-cefuroxime-singleline"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e02"
 * entry[=].resource = pharm6-order-on-hold
 * entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
 * entry[=].resource = patient1
@@ -94,7 +94,7 @@ Usage: #inline
 * eventsSinceSubscriptionStart = "3"
 * notificationEvent[0].eventNumber = "3"
 * notificationEvent[0].timestamp = "2026-10-23T09:00:00+02:00"
-* notificationEvent[0].focus = Reference(http://example.org/fhir/MedicationRequest/10-prescription-cefuroxime-singleline)
+* notificationEvent[0].focus = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e02)
 * subscription.identifier.system = "http://example.org/order-subscriptions"
 * subscription.identifier.value = "pharmacy-orders"
 
@@ -102,12 +102,12 @@ Usage: #inline
 Instance: pharm6-notification-cancel
 InstanceOf: IHEMedicationOrderNotificationBundle
 Usage: #example
-Description: "PHARM-6 Order Bundle Option: cancellation of the single-line order by the prescriber. The order item keeps its fullUrl, id and identifier, with status cancelled."
+Description: "PHARM-6 Order Bundle Option: cancellation of the single-line order by the prescriber. The order item keeps its id and identifier, with status cancelled. Each version has its own fullUrl."
 * type = #subscription-notification
 * timestamp = "2026-10-23T11:00:00+02:00"
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4d04"
 * entry[=].resource = pharm6-status-cancel
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/10-prescription-cefuroxime-singleline"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e03"
 * entry[=].resource = pharm6-order-cancelled
 * entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
 * entry[=].resource = patient1
@@ -132,7 +132,7 @@ Usage: #inline
 * eventsSinceSubscriptionStart = "4"
 * notificationEvent[0].eventNumber = "4"
 * notificationEvent[0].timestamp = "2026-10-23T11:00:00+02:00"
-* notificationEvent[0].focus = Reference(http://example.org/fhir/MedicationRequest/10-prescription-cefuroxime-singleline)
+* notificationEvent[0].focus = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e03)
 * subscription.identifier.system = "http://example.org/order-subscriptions"
 * subscription.identifier.value = "pharmacy-orders"
 
