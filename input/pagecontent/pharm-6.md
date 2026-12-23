@@ -16,7 +16,7 @@ The [Medication Order Placer](actors-transactions.html#order-placer) and the [Me
 
 This transaction does not cover:
 * **Requests by another party to change or cancel an order** (for example a pharmacist asking the prescriber to cancel an order). These are not updates by the author and will be handled separately.
-* **Sending a `Task` that asks the Receiver to execute the order.** A `Task` may be needed once the order is sent for fulfillment. In this transaction a `Task` is optional (see the [Order Bundle Option](#order-bundle-option)).
+* **Managing the fulfillment `Task`.** A fulfillment `Task`, which asks for the order to be executed, may be needed once the order is sent for fulfillment. This transaction does not define how that `Task` is managed, but a fulfillment `Task` may be included in the `Bundle` (see the [Order Bundle Option](#order-bundle-option)).
 * **The workflow context for executing an order**, such as current or previous dispenses. This transaction submits an order. It does not convey everything needed to execute a workflow.
 
 <a name="why-notification"> </a>
@@ -25,7 +25,7 @@ This transaction does not cover:
 
 A `subscription-notification` `Bundle` can look like more than sending a prescription needs. It is in fact the simplest way FHIR offers to say "here is an event you are expected to receive":
 * **It expresses an agreement, not extra machinery.** The Bundle means that a subscription exists, and it is usually implicit: the Receiver has agreed, by configuration or by contract, to receive the orders addressed to it. No `Subscription` resource has to be created or managed. The `SubscriptionStatus` entry only says which event this is and which order it is about.
-* **It is the envelope of HL7 COW.** [Clinical Order Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/) uses this Bundle for clinical orders in general, not only medication. Following it gives implementers one pattern for all orders. It also allows the fulfillment step, with a COW `Task`, to be added later without changing how orders are sent.
+* **It is the envelope of HL7 COW.** [Clinical Order Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/) uses this Bundle for clinical orders in general, not only medication. Following it gives implementers one pattern for all orders. It also allows the fulfillment step, with a fulfillment `Task`, to be added later without changing how orders are sent.
 * **It carries change over time.** An order is created, updated, put on hold and cancelled. Each change is one more notification of the same order, with the same identifiers. This is what the envelope is designed for.
 * **It is complete.** The order items travel with the patient, the prescriber and the medication, each included once, so the Receiver can act without calling back the Placer.
 * **It scales with the deployment.** The same content works point-to-point, through a hub that forwards orders, with several Receivers, or with an explicit subscription when a Receiver wants to choose what it receives.
@@ -105,7 +105,7 @@ The `SubscriptionStatus.notificationEvent.focus` references the main resource of
 
 `SubscriptionStatus.subscription` is always present. When the subscription is implicit, it is a logical reference agreed between the parties.
 
-A `Task` is optional. The Placer MAY include one in the `Bundle`, for example the COW Coordination Task, and the Receiver SHALL NOT require one.
+A `Task` is optional. The Placer MAY include one in the `Bundle`, for example a fulfillment `Task`, and the Receiver SHALL NOT require one.
 
 For FHIR R4 implementations, the equivalent structure is the COW [Subscription Notification](https://build.fhir.org/ig/HL7/fhir-cow-ig/StructureDefinition-cow-subscription-notification.html) Bundle, which is based on the Subscriptions R5 Backport.
 
