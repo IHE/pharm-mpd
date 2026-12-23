@@ -19,8 +19,8 @@ For Dispense, a similar approach is taken:
 
 | Actors  | Transactions  | Initiator or Responder | Optionality     | Reference                         |
 |---------|---------------|------------------------|-----------------|-----------------------------------|
-| Medication Order Placer | PHARM-6 | Initiator        | O               | PHARM MPD TF-2: 3.Y1 |
-| Medication Order Receiver | PHARM-6 | Responder        | O               | PHARM MPD TF-2: 3.Y1 |
+| Medication Order Placer | PHARM-6 | Initiator        | R               | PHARM MPD TF-2: 3.Y1 |
+| Medication Order Receiver | PHARM-6 | Responder        | R               | PHARM MPD TF-2: 3.Y1 |
 | Medication Order Consumer | PHARM-7 | Initiator        | R               | PHARM MPD TF-2: 3.Y1 |
 | Medication Order Responder | PHARM-7 | Responder        | R               | PHARM MPD TF-2: 3.Y1 |
 | Medication Dispense Reporter | PHARM-8 | Initiator        | R               | PHARM MPD TF-2: 3.Y1 |
