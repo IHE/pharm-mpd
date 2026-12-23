@@ -10,11 +10,14 @@ Description: "PHARM-6 Order Bundle Option: an order with a single order item, se
 * entry[=].resource = pharm6-status-single-line
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e01"
 * entry[=].resource = 10-prescription-cefuroxime-singleline
-* entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.medication.reference = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5003)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001"
 * entry[=].resource = patient1
-* entry[+].fullUrl = "http://example.org/fhir/PractitionerRole/doctor1"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002"
 * entry[=].resource = doctor1
-* entry[+].fullUrl = "http://example.org/fhir/Medication/01A-Cefuroxime1500GenericExplicit"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5003"
 * entry[=].resource = 01A-Cefuroxime1500GenericExplicit
 
 Instance: pharm6-status-single-line
@@ -38,13 +41,17 @@ Description: "PHARM-6 Order Bundle Option: an order with two order items. The or
 * timestamp = "2026-10-22T10:05:00+02:00"
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4d02"
 * entry[=].resource = pharm6-status-multi-line
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/200-2-medication-prescription-request1"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5011"
 * entry[=].resource = 200-2-medication-prescription-request1
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/200-2-medication-prescription-request2"
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5012"
 * entry[=].resource = 200-2-medication-prescription-request2
-* entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001"
 * entry[=].resource = patient1
-* entry[+].fullUrl = "http://example.org/fhir/PractitionerRole/doctor1"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002"
 * entry[=].resource = doctor1
 
 Instance: pharm6-status-multi-line
@@ -55,8 +62,8 @@ Usage: #inline
 * eventsSinceSubscriptionStart = "2"
 * notificationEvent[0].eventNumber = "2"
 * notificationEvent[0].timestamp = "2026-10-22T10:05:00+02:00"
-* notificationEvent[0].focus = Reference(http://example.org/fhir/MedicationRequest/200-2-medication-prescription-request1)
-* notificationEvent[0].additionalContext = Reference(http://example.org/fhir/MedicationRequest/200-2-medication-prescription-request2)
+* notificationEvent[0].focus = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5011)
+* notificationEvent[0].additionalContext = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5012)
 * subscription.identifier.system = "http://example.org/order-subscriptions"
 * subscription.identifier.value = "pharmacy-orders"
 
@@ -71,11 +78,14 @@ Description: "PHARM-6 Order Bundle Option: an update of the single-line order, w
 * entry[=].resource = pharm6-status-update
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e02"
 * entry[=].resource = pharm6-order-on-hold
-* entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.medication.reference = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5003)
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001"
 * entry[=].resource = patient1
-* entry[+].fullUrl = "http://example.org/fhir/PractitionerRole/doctor1"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002"
 * entry[=].resource = doctor1
-* entry[+].fullUrl = "http://example.org/fhir/Medication/01A-Cefuroxime1500GenericExplicit"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5003"
 * entry[=].resource = 01A-Cefuroxime1500GenericExplicit
 
 Instance: pharm6-order-on-hold
@@ -109,11 +119,14 @@ Description: "PHARM-6 Order Bundle Option: cancellation of the single-line order
 * entry[=].resource = pharm6-status-cancel
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4e03"
 * entry[=].resource = pharm6-order-cancelled
-* entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.medication.reference = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5003)
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001"
 * entry[=].resource = patient1
-* entry[+].fullUrl = "http://example.org/fhir/PractitionerRole/doctor1"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002"
 * entry[=].resource = doctor1
-* entry[+].fullUrl = "http://example.org/fhir/Medication/01A-Cefuroxime1500GenericExplicit"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5003"
 * entry[=].resource = 01A-Cefuroxime1500GenericExplicit
 
 Instance: pharm6-order-cancelled
@@ -145,17 +158,27 @@ Description: "PHARM-6 Order Bundle Option: an order with three order items that 
 * timestamp = "2026-10-22T10:10:00+02:00"
 * entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c4d05"
 * entry[=].resource = pharm6-status-orchestration
-* entry[+].fullUrl = "http://example.org/fhir/RequestOrchestration/pharm6-orchestration"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5031"
 * entry[=].resource = pharm6-orchestration
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/100-3-medication-prescription-request1"
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[=].resource.action[0].resource = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5021)
+* entry[=].resource.action[1].resource = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5022)
+* entry[=].resource.action[2].resource = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5023)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5021"
 * entry[=].resource = 100-3-medication-prescription-request1
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/100-3-medication-prescription-request2"
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5022"
 * entry[=].resource = 100-3-medication-prescription-request2
-* entry[+].fullUrl = "http://example.org/fhir/MedicationRequest/100-3-medication-prescription-request3"
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5023"
 * entry[=].resource = 100-3-medication-prescription-request3
-* entry[+].fullUrl = "http://example.org/fhir/Patient/patient1"
+* entry[=].resource.requester = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002)
+* entry[=].resource.subject = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001)
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5001"
 * entry[=].resource = patient1
-* entry[+].fullUrl = "http://example.org/fhir/PractitionerRole/doctor1"
+* entry[+].fullUrl = "urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5002"
 * entry[=].resource = doctor1
 
 Instance: pharm6-orchestration
@@ -188,9 +211,9 @@ Usage: #inline
 * eventsSinceSubscriptionStart = "5"
 * notificationEvent[0].eventNumber = "5"
 * notificationEvent[0].timestamp = "2026-10-22T10:10:00+02:00"
-* notificationEvent[0].focus = Reference(http://example.org/fhir/RequestOrchestration/pharm6-orchestration)
-* notificationEvent[0].additionalContext[0] = Reference(http://example.org/fhir/MedicationRequest/100-3-medication-prescription-request1)
-* notificationEvent[0].additionalContext[+] = Reference(http://example.org/fhir/MedicationRequest/100-3-medication-prescription-request2)
-* notificationEvent[0].additionalContext[+] = Reference(http://example.org/fhir/MedicationRequest/100-3-medication-prescription-request3)
+* notificationEvent[0].focus = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5031)
+* notificationEvent[0].additionalContext[0] = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5021)
+* notificationEvent[0].additionalContext[+] = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5022)
+* notificationEvent[0].additionalContext[+] = Reference(urn:uuid:4f7c1e2a-6b0d-4c4e-9d61-0a1f2b3c5023)
 * subscription.identifier.system = "http://example.org/order-subscriptions"
 * subscription.identifier.value = "pharmacy-orders"
