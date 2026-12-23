@@ -97,9 +97,9 @@ The `Bundle`:
 * SHALL contain the `Patient` who is the subject of the order;
 * SHOULD contain the prescriber (`Practitioner` / `PractitionerRole`) and the `Medication` resources referenced by the order items;
 * MAY contain a `RequestOrchestration` that coordinates the order items, for example when they must start together. The shared `groupIdentifier` may be sufficient to keep the order items of an order together (see the [example with a `RequestOrchestration`](Bundle-pharm6-notification-orchestration.html));
-* MAY contain other resources referenced by the order items, for example supporting information (`Condition`, `Observation`), `Coverage` or `Organization`.
+* MAY contain other resources referenced by the order items, for example supporting information (`Condition`, `Observation`), `Coverage` or `Organization`, so that the Receiver can process the order without resolving references back to the Placer.
 
-Resources referenced by the order items SHOULD be included as entries of the `Bundle`, so that the Receiver can process the order without resolving references back to the Placer. Resources shared by several order items, such as the `Patient` and the prescriber, SHOULD NOT be conveyed as `contained` resources in the `MedicationRequest`. Each entry SHALL have a `fullUrl`. References between entries SHALL resolve to the `fullUrl` of the referenced entry.
+Resources shared by several order items, such as the `Patient` and the prescriber, SHOULD NOT be conveyed as `contained` resources in the `MedicationRequest`. Each entry SHALL have a `fullUrl`. References between entries SHALL resolve to the `fullUrl` of the referenced entry.
 
 The `SubscriptionStatus.notificationEvent.focus` references the main resource of the notification: the `RequestOrchestration` when one is included; otherwise a `MedicationRequest`, with the other order items referenced in `additionalContext`. When the `Bundle` includes a `Task`, the focus is the `Task`, in line with COW.
 
