@@ -1,13 +1,8 @@
-This section corresponds to transaction [PHARM-6] of the IHE Technical Framework. Transaction [PHARM-6] is used by the [Medication Order Placer](actors-transactions.html#order-placer) and the [Medication Order Receiver](actors-transactions.html#order-receiver) actors. The Submit Medication Order [PHARM-6] transaction is used by the author of a medication order to send a new or updated order - typically a prescription - to a receiving system.
-
 ### X:Y.Z.1 Scope
 
-The Submit Medication Order [PHARM-6] transaction passes a medication order, consisting of one or more order items, from a [Medication Order Placer](actors-transactions.html#order-placer) to a [Medication Order Receiver](actors-transactions.html#order-receiver). Each order item is a `MedicationRequest`. The order can be:
-* an order with a single order item (single-line prescription);
-* an order with multiple order items (multi-line prescription), where the order items share a `groupIdentifier` and can optionally be coordinated by a `RequestOrchestration`;
-* a proposal, a plan, or a draft;
-* an order that has not yet been validated;
-* an update of an order previously sent by the same Placer, including cancellation of that order by the Placer (see [Updates and cancellation](#updates-and-cancellation)).
+The [Medication Order Placer](actors-transactions.html#order-placer) uses this transaction [PHARM-6] to send a new or updated medication order, with one or more order items, to the [Medication Order Receiver](actors-transactions.html#order-receiver). Each order item is a `MedicationRequest`.
+
+An order has one or more order items. Items of the same order share a `groupIdentifier` and can be coordinated by a `RequestOrchestration`. An order may be a proposal, a plan or a draft, may not yet be validated, and may update or cancel an earlier order from the same Placer (see [Updates and cancellation](#updates-and-cancellation)).
 
 The transaction can be implemented in two ways, each defined as an actor option:
 
@@ -17,7 +12,7 @@ The transaction can be implemented in two ways, each defined as an actor option:
 | [Single Order Option](#single-order-option) | One order item (`MedicationRequest`) per interaction, using RESTful `create` / `update` | Orders with a single order item; systems that already exchange `MedicationRequest` directly |
 {:.table-bordered}
 
-The [Medication Order Placer](actors-transactions.html#order-placer) and the [Medication Order Receiver](actors-transactions.html#order-receiver) SHALL support at least one of the Order Bundle Option and the Single Order Option.
+The [Medication Order Placer](actors-transactions.html#order-placer) and the [Medication Order Receiver](actors-transactions.html#order-receiver) SHALL each support the Order Bundle Option, the Single Order Option, or both.
 
 This transaction does not cover:
 * **Requests by another party to change or cancel an order** (for example a pharmacist asking the prescriber to cancel an order). These are not updates by the author and will be handled separately.
@@ -108,6 +103,8 @@ Resources referenced by the order items SHOULD be included as entries of the `Bu
 
 The `SubscriptionStatus.notificationEvent.focus` references the main resource of the notification: the `RequestOrchestration` when one is included; otherwise a `MedicationRequest`, with the other order items referenced in `additionalContext`. When the `Bundle` includes a `Task`, the focus is the `Task`, in line with COW.
 
+`SubscriptionStatus.subscription` is always present. When the subscription is implicit, it is a logical reference agreed between the parties.
+
 A `Task` is optional. The Placer MAY include one in the `Bundle`, for example the COW Coordination Task, and the Receiver SHALL NOT require one.
 
 For FHIR R4 implementations, the equivalent structure is the COW [Subscription Notification](https://build.fhir.org/ig/HL7/fhir-cow-ig/StructureDefinition-cow-subscription-notification.html) Bundle, which is based on the Subscriptions R5 Backport.
@@ -133,7 +130,7 @@ Only the author of an order - the [Medication Order Placer](actors-transactions.
 * **Order Bundle Option:** the Placer sends a new notification `Bundle` that contains the updated order items, with the same business `identifier` and `groupIdentifier` as the original. See the examples of an [update](Bundle-pharm6-notification-update.html) and a [cancellation](Bundle-pharm6-notification-cancel.html).
 * **Single Order Option:** the Placer sends each updated order item (`MedicationRequest`) using `update`.
 
-Cancellation by the Placer is an update of the order with `status` = `cancelled`. An update with `status` = `entered-in-error` has the same expected outcome for the Receiver as a cancellation, and the Receiver SHALL handle it accordingly: it stops further processing of the order.
+Cancellation by the Placer is an update of the order with `status` = `cancelled`. An update with `status` = `entered-in-error` has the same expected outcome for the Receiver as a cancellation, and the Receiver SHALL stop further processing of the order.
 
 > **Open issue:** how an order is updated is to be discussed. One approach limits an update to changes of `status` (for example `cancelled`, `entered-in-error`, `on-hold`), with a change of content (medication, dose, quantity, duration) made by cancelling the order item and creating a new one with a new `identifier` that references the cancelled one in `priorPrescription`. Another is to follow [HL7 COW](https://build.fhir.org/ig/HL7/fhir-cow-ig/) for changes to orders. A signed prescription is usually not changed once issued, and an order item may already have been dispensed. Whether replacing one order item of a multi-line order also creates a new prescription (a new `groupIdentifier`) is also to be decided.
 
@@ -142,7 +139,7 @@ Cancellation by the Placer is an update of the order with `status` = `cancelled`
 Upon receiving the request, the [Medication Order Receiver](actors-transactions.html#order-receiver) SHALL validate it and respond as described in [the response message](#response). If the request is valid, the Receiver stores the order, forwards it, or both, according to its role in the deployment.
 
 The Medication Order Receiver:
-* SHALL NOT change the content of the received order. Changes to an order are made by its author.
+* SHALL NOT change the content of the received order, except for the `id` and `meta` that it assigns when storing it. Changes to an order are made by its author.
 * SHOULD treat order items received in the same `Bundle`, or sharing a `groupIdentifier`, as belonging to the same order;
 * SHALL process an update of a previously received order (same business `identifier`) as a new version of that order, and not as a new order;
 * MAY create its own `Task` to track the execution of the order, for example when the order is sent for fulfillment. Where that `Task` is hosted is a deployment choice that this profile does not constrain.
@@ -160,9 +157,11 @@ The [Medication Order Receiver](actors-transactions.html#order-receiver) SHALL a
 | Option | Success | Response body on success |
 |--------|---------|--------------------------|
 | Order Bundle Option | `200 (OK)` or `202 (Accepted)` | none, or an `OperationOutcome` with information or warnings |
-| Single Order Option - create | `201 (Created)` | the created `MedicationRequest`, with the `id` and `meta.versionId` assigned by the Receiver |
+| Single Order Option - create | `201 (Created)` | the created `MedicationRequest`, with the `id` and `meta.versionId` assigned by the Receiver; the `Location` header contains the new `id` and version |
 | Single Order Option - update | `200 (OK)` | the updated `MedicationRequest` |
 {:.table-bordered}
+
+With the Order Bundle Option, the Bundle is a notification, not a resource to be created, so the Receiver does not return `201`.
 
 On error, the Receiver SHALL return an appropriate `4xx` or `5xx` HTTP status code and SHOULD include an `OperationOutcome` describing the issues.
 

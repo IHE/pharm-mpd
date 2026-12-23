@@ -16,7 +16,7 @@ Options that may be selected for each actor in this implementation guide are lis
 | Medication Dispense Responder | none |
 {: .grid}
 
-The Medication Order Placer and the Medication Order Receiver SHALL support at least one of the Order Bundle Option and the Single Order Option.
+The Medication Order Placer and the Medication Order Receiver SHALL each support the Order Bundle Option, the Single Order Option, or both.
 
 <a name="order-bundle-option"> </a>
 
