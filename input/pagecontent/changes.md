@@ -15,6 +15,7 @@
 
 ### Known issues
   - PHARM-6: how an order is updated is to be discussed - status changes only, with a change of content made by cancelling the order item and creating a new one (linked by `priorPrescription`), or following HL7 COW
+  - PHARM-6: whether an update of an order with several order items carries all its order items or only the changed ones (an order item missing from an update is not cancelled by its absence) - feedback requested
   - Requests by other actors to change or cancel an order are not yet covered
   - No test plan - it will be added in a future edition
 
