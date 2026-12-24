@@ -41,7 +41,23 @@ The [Actor grouping examples](actor-grouping-examples.html) page describes how t
 
 ### XX.4.1 Concepts
 
-Not applicable
+<a name="order-versions"> </a>
+
+#### XX.4.1.1 Order versions
+
+A medication order changes after it is sent. The prescriber may put it on hold, cancel it or correct it. Each change gives a new version of the same order, which the Medication Order Placer submits with [Submit Medication Order [PHARM-6]](pharm-6.html).
+
+**What a version is.** A new version is the same order with new content or a new status. Each order item keeps its business `identifier`, and the order keeps its `groupIdentifier`, so the Receiver can relate the new version to the versions it has already received. Only the author of the order - the Medication Order Placer that issued it - creates new versions. A request by another party to change or cancel an order is not a new version, and is not yet covered by this profile.
+
+**How each option carries versions.**
+* With the [Order Bundle Option](pharm-6.html#order-bundle-option), every notification carries the current version of the order items it contains. The Placer does not need to know what the Receiver has stored. As an additional mechanism, the Placer can number its notifications to each Receiver in sequence in `notificationEvent.eventNumber`, so that the Receiver can detect a missing or repeated notification.
+* With the [Single Order Option](pharm-6.html#single-order-option), the Receiver assigns the `id` on `create`, and each update (`PUT /MedicationRequest/[id]`) creates a new version with a new `meta.versionId`. The Placer keeps the `id` to send later versions. FHIR also offers [version-aware updates](http://hl7.org/fhir/R5/http.html#concurrency): the Placer sends `If-Match` with the version it last received, and the Receiver refuses the update if a newer version exists. This profile does not require it.
+
+**What the Receiver does with a version.** The Receiver processes a new version as a change to an order it already knows, not as a new order. Notifications and requests can arrive late or more than once. A Receiver that acts on orders therefore needs to avoid an older version replacing a newer one - for example, a late version with `status` = `active` reopening a cancelled order. How it recognizes the order of versions depends on the option and on the mechanisms above.
+
+**New version or new order.** Not every change is best expressed as a new version. A change of status, such as on hold, cancelled or entered in error, clearly is. A change of content, such as the medication, dose, quantity or duration, may instead be made by cancelling the order item and creating a new one with a new `identifier` that references the cancelled one in `priorPrescription`. A signed prescription is usually not changed once issued, and an order item may already have been dispensed. Which approach this profile follows, or whether it follows [HL7 COW](https://build.fhir.org/ig/HL7/fhir-cow-ig/), is an open issue (see [Updates and cancellation](pharm-6.html#updates-and-cancellation)).
+
+**Orders with several order items.** A new version of an order with several order items may concern only one of them. Whether an update carries all the order items or only the changed ones is not yet defined. The intended direction is that an order item missing from an update is not cancelled by its absence.
 
 
 ### XX.4.2 Use Cases

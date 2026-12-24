@@ -135,7 +135,7 @@ For an order with multiple order items, each order item is sent as a separate in
 
 ###### X:Y.Z.4.1.2.3 Updates and cancellation
 
-Only the author of an order - the [Medication Order Placer](actors-transactions.html#order-placer) that issued it - updates it with this transaction.
+Only the author of an order - the [Medication Order Placer](actors-transactions.html#order-placer) that issued it - updates it with this transaction. See [Order versions](volume-1.html#order-versions) for an overview of how versions of an order are handled.
 
 * **Order Bundle Option:** the Placer sends a new notification `Bundle` that contains the updated order items, with the same business `identifier` and `groupIdentifier` as the original. See the examples of an [update](Bundle-pharm6-notification-update.html) and a [cancellation](Bundle-pharm6-notification-cancel.html).
 * **Single Order Option:** the Placer sends each updated order item (`MedicationRequest`) using `update`.
