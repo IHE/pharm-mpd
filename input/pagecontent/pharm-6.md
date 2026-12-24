@@ -85,6 +85,8 @@ The content type of the HTTP body SHALL be either `application/fhir+json` or `ap
 
 The `intent` and `status` of each order item tell the Receiver whether it can act on it. An order item with `intent` = `order` and `status` = `active` is expected to be complete enough to be executed. A proposal, a plan or an order item with `status` = `draft` may be incomplete, and the Receiver is not expected to execute it.
 
+When an order has more than one order item, all its order items SHALL have the same `groupIdentifier`, whether or not a `RequestOrchestration` is used.
+
 The semantics of each order item are captured in the [MedicationOrderModel](StructureDefinition-IHEMedicationOrderModel.html), and for orders with multiple order items in the [Multiline Order Model](StructureDefinition-IHEMultilineOrder.html). The technical representation of each order item is the [MedicationOrder](StructureDefinition-IHEMedicationOrder.html) profile.
 
 <a name="order-bundle-option"> </a>
