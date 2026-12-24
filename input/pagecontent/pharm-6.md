@@ -4,7 +4,7 @@ This section corresponds to transaction [PHARM-6] of the IHE Technical Framework
 
 The Submit Medication Order [PHARM-6] transaction passes a medication order, consisting of one or more order items, from a [Medication Order Placer](actors-transactions.html#order-placer) to a [Medication Order Receiver](actors-transactions.html#order-receiver). Each order item is a `MedicationRequest`.
 
-Items of the same order share a `groupIdentifier` and can be coordinated by a `RequestOrchestration`. An order may be a proposal, a plan or a draft, may not yet be validated, and may update or cancel an earlier order from the same Placer (see [Updates and cancellation](#updates-and-cancellation)).
+Items of the same order share a `groupIdentifier` and can be coordinated by a `RequestOrchestration`. An order may be a proposal, a plan or a draft, may not yet be clinically validated, and may update or cancel an earlier order from the same Placer (see [Updates and cancellation](#updates-and-cancellation)).
 
 The transaction can be implemented in two ways, each defined as an actor option:
 
