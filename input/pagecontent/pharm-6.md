@@ -170,7 +170,7 @@ The [Medication Order Receiver](actors-transactions.html#order-receiver) SHALL a
 | Single Order Option - update | `200 (OK)` | the updated `MedicationRequest` |
 {:.table-bordered}
 
-With the Order Bundle Option, the Bundle is a notification, not a resource to be created, so the Receiver does not return `201`.
+With the Order Bundle Option, the Bundle is a notification, not a resource to be created, so the Receiver does not return `201`. Whether the Receiver returns `200` or `202`, and how it reports a problem found after returning `202`, is left to the deployment.
 
 On error, the Receiver SHALL return an appropriate `4xx` or `5xx` HTTP status code and SHOULD include an `OperationOutcome` describing the issues.
 
