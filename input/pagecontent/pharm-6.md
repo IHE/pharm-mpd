@@ -125,6 +125,8 @@ With this option only the `MedicationRequest` is sent. Other resources cannot be
 
 The `MedicationRequest` SHOULD NOT normally carry the resources it references as `contained` resources. FHIR uses [contained resources](http://hl7.org/fhir/R5/references.html#contained) for content that "does not have an independent existence apart from the resource that contains it", and says that containing "SHOULD NOT be done when the content can be identified properly, as once the identification is lost, it is extremely difficult (and context dependent) to restore it again". A contained resource exists only within that prescription. This can be acceptable for a limited representation of the patient, or for a medication described for that prescription only, but not for a resource that is also used outside that prescription.
 
+A Receiver that forwards orders without storing them still assigns an `id` on `create`. To forward later updates (`PUT /MedicationRequest/[id]`), it needs to keep that `id` and its link to the forwarded order. The Order Bundle Option does not require this.
+
 For an order with multiple order items, each order item is sent as a separate interaction, and all order items share the same `groupIdentifier`. A `RequestOrchestration` is not conveyed with this option; if one is needed, the [Order Bundle Option](#order-bundle-option) can be used.
 
 <a name="updates-and-cancellation"> </a>
