@@ -29,7 +29,7 @@ A `subscription-notification` `Bundle` can look like more than sending a prescri
 * **It expresses an agreement, not extra machinery.** The Bundle means that a subscription exists, and it is usually implicit: the Receiver has agreed, by configuration or by contract, to receive the orders addressed to it. No `Subscription` resource has to be created or managed. The `SubscriptionStatus` entry only says which event this is and which order it is about.
 * **It is the envelope of HL7 COW.** [Clinical Order Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/) uses this Bundle for clinical orders in general, not only medication. Following it gives implementers one pattern for all orders. It also allows the fulfillment step, with a fulfillment `Task`, to be added later without changing how orders are sent.
 * **It carries change over time.** An order is created, updated, put on hold and cancelled. Each change is one more notification of the same order, with the same identifiers. This is what the envelope is designed for.
-* **It is complete.** The order items travel with the patient, the prescriber and the medication, each included once, so the Receiver can act without calling back the Placer.
+* **It keeps the order and its context together.** The patient, the prescriber and the medication can travel with the order, each included once, so the Receiver can act without calling back the Placer.
 * **It scales with the deployment.** The same content works point-to-point, through a hub that forwards orders, with several Receivers, or with an explicit subscription when a Receiver wants to choose what it receives.
 
 The overhead is one `SubscriptionStatus` entry and a `fullUrl` per entry.
