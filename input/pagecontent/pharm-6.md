@@ -185,7 +185,7 @@ On an error response, the Placer can trigger issue resolution.
 
 ### X:Y.Z.5 Security Considerations
 
-Orders contain personal health information. Implementations are expected to use secure transport and to authenticate and authorize the communicating systems. For example, they can use [ATNA](https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html) Secure Node / Secure Application together with [IUA](https://profiles.ihe.net/ITI/IUA/index.html) or [SMART Backend Services](http://hl7.org/fhir/smart-app-launch/backend-services.html).
+Orders contain personal health information. Implementations are expected to use secure transport and to authenticate and authorize the communicating systems, with both options. This includes the notification endpoint of the Order Bundle Option, whether the subscription is explicit or implicit. For example, they can use [ATNA](https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html) Secure Node / Secure Application together with [IUA](https://profiles.ihe.net/ITI/IUA/index.html) or [SMART Backend Services](http://hl7.org/fhir/smart-app-launch/backend-services.html).
 
 When the Order Bundle Option is used with an explicit subscription, the authorization considerations of the [R5 Subscriptions Framework](http://hl7.org/fhir/R5/subscriptions.html) apply.
 
