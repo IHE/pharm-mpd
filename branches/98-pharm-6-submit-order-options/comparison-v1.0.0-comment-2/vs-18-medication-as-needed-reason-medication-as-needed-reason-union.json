@@ -1,0 +1,25 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "c3d92371-d0cb-43be-ba68-59029f26dc75-47",
+  "url" : "http://hl7.org/fhir/comparison/ValueSet/c3d92371-d0cb-43be-ba68-59029f26dc75-47",
+  "name" : "UnionSNOMEDCTMedicationAsNeededReasonCodesAndSNOMEDCTMedicationAsNeededReasonCodes",
+  "title" : "Union of SNOMED CT Medication As Needed Reason Codes And SNOMED CT Medication As Needed Reason Codes",
+  "status" : "draft",
+  "date" : "2026-12-24T08:11:17+00:00",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
+      "code" : "001",
+      "display" : "World"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "filter" : [{
+        "property" : "concept",
+        "op" : "is-a",
+        "value" : "404684003"
+      }]
+    }]
+  }
+}

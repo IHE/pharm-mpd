@@ -1,0 +1,25 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "e107b309-0b38-421a-9e08-a084232d04af-56",
+  "url" : "http://hl7.org/fhir/comparison/ValueSet/e107b309-0b38-421a-9e08-a084232d04af-56",
+  "name" : "UnionSNOMEDCTAdministrationMethodCodesAndSNOMEDCTAdministrationMethodCodes",
+  "title" : "Union of SNOMED CT Administration Method Codes And SNOMED CT Administration Method Codes",
+  "status" : "draft",
+  "date" : "2026-12-24T10:43:28+00:00",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
+      "code" : "001",
+      "display" : "World"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "filter" : [{
+        "property" : "concept",
+        "op" : "is-a",
+        "value" : "736665006"
+      }]
+    }]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "c3d92371-d0cb-43be-ba68-59029f26dc75-11",
+  "url" : "http://hl7.org/fhir/comparison/ValueSet/c3d92371-d0cb-43be-ba68-59029f26dc75-11",
+  "name" : "UnionMedicationIngredientStrengthCodesAndMedicationIngredientStrengthCodes",
+  "title" : "Union of Medication Ingredient Strength Codes And Medication Ingredient Strength Codes",
+  "status" : "draft",
+  "date" : "2026-12-24T08:11:17+00:00",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "http://unstats.un.org/unsd/methods/m49/m49.htm",
+      "code" : "001",
+      "display" : "World"
+    }]
+  }]
+}

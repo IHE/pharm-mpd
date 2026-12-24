@@ -1,0 +1,15 @@
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="script-src &#39;self&#39; https://*.googletagmanager.com https://hl7.org/fhir/history-cm.js https://hl7.org/fhir/assets-hist/js/jquery.js https://hl7.org/fhir/plain-lang.js; object-src &#39;none&#39;; base-uri &#39;none&#39;"/></head><body>
+<div id="smart-ci-build-banner" style="background:#fff3cd;color:#664d03;border-bottom:1px solid #ffda6a;padding:.5rem 1rem;font-size:.9rem;"><p style="margin:0;">CI build for version <strong>1.0.0-comment-3</strong>. <br/><span  style="font-size:.85em;">Built from commit <a href="https://github.com/IHE/pharm-mpd/commit/661ad1e30cfe584b19b79edd3dab3e2b531fe94c"><code>661ad1e3</code></a>. &nbsp; Branch: <a href="https://github.com/IHE/pharm-mpd/tree/order-versions"><code>order-versions</code></a>.</span></p></div>
+<pre>org.hl7.fhir.exceptions.DefinitionException: StructureDefinition is not for an profile - can't be compared (left: PractitionerBasic)
+	at org.hl7.fhir.services.comparison.StructureDefinitionComparer.check(StructureDefinitionComparer.java:183)
+	at org.hl7.fhir.services.comparison.StructureDefinitionComparer.compare(StructureDefinitionComparer.java:112)
+	at org.hl7.fhir.services.comparison.ComparisonSession.compare(ComparisonSession.java:93)
+	at org.hl7.fhir.igtools.publisher.comparators.PreviousVersionComparator.finishChecks(PreviousVersionComparator.java:273)
+	at org.hl7.fhir.igtools.publisher.PublisherProcessor.checkConformanceResources(PublisherProcessor.java:1604)
+	at org.hl7.fhir.igtools.publisher.PublisherProcessor.loadConformance2(PublisherProcessor.java:109)
+	at org.hl7.fhir.igtools.publisher.Publisher.createIg(Publisher.java:562)
+	at org.hl7.fhir.igtools.publisher.Publisher.build(Publisher.java:326)
+	at org.hl7.fhir.igtools.publisher.Publisher.execute(Publisher.java:232)
+	at org.hl7.fhir.igtools.publisher.Publisher.main(Publisher.java:1855)
+	at org.hl7.fhir.igtools.publisher.Publisher.main(Publisher.java:1413)
+</pre></body></html>
