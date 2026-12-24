@@ -109,6 +109,8 @@ The `SubscriptionStatus.notificationEvent.focus` references the main resource of
 
 `SubscriptionStatus.subscription` is always present. When the subscription is implicit, it is a logical reference agreed between the parties.
 
+As an additional mechanism, with an implicit subscription the Placer MAY number its notifications to each Receiver in sequence in `notificationEvent.eventNumber`. The Receiver can then detect a lost or repeated notification, and recognize an older version of an order that arrives late.
+
 A `Task` is optional. The Placer MAY include one in the `Bundle`, for example a fulfillment `Task`, and the Receiver SHALL NOT require one.
 
 For FHIR R4 implementations, the equivalent structure is the COW [Subscription Notification](https://build.fhir.org/ig/HL7/fhir-cow-ig/StructureDefinition-cow-subscription-notification.html) Bundle, which is based on the Subscriptions R5 Backport.
