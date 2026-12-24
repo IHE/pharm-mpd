@@ -121,7 +121,9 @@ If the [Medication Order Placer](actors-transactions.html#order-placer) supports
 * a new order using HTTP `POST` to the `/MedicationRequest` endpoint (`create`);
 * an update of an order using HTTP `PUT` to `/MedicationRequest/[id]` (`update`).
 
-Referenced resources (`Patient`, prescriber, `Medication`) are referenced and not contained.
+With this option only the `MedicationRequest` is sent. Other resources cannot be sent with it, such as the `Patient`, the prescriber, the `Medication` or supporting information: they are referenced, and the Receiver resolves them or already has them. When an order needs additional information to travel with it, the [Order Bundle Option](#order-bundle-option) is more suitable.
+
+The `MedicationRequest` SHOULD NOT normally carry the resources it references as `contained` resources. FHIR uses [contained resources](http://hl7.org/fhir/R5/references.html#contained) for content that "does not have an independent existence apart from the resource that contains it", and says that containing "SHOULD NOT be done when the content can be identified properly, as once the identification is lost, it is extremely difficult (and context dependent) to restore it again". A contained resource exists only within that prescription. This can be acceptable for a limited representation of the patient, or for a medication described for that prescription only, but not for a resource that is also used outside that prescription.
 
 For an order with multiple order items, each order item is sent as a separate interaction, and all order items share the same `groupIdentifier`. A `RequestOrchestration` is not conveyed with this option; if one is needed, the [Order Bundle Option](#order-bundle-option) can be used.
 
