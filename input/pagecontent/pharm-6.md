@@ -81,7 +81,7 @@ The [Medication Order Placer](actors-transactions.html#order-placer) sends this 
 
 ##### X:Y.Z.4.1.2 Message Semantics
 
-The content type of the HTTP body SHALL be either `application/fhir+json` or `application/fhir+xml`.
+The content type of the HTTP body SHALL be either `application/fhir+json` or `application/fhir+xml`. This transaction does not require an actor to support both formats.
 
 The `intent` and `status` of each order item tell the Receiver whether it can act on it. An order item with `intent` = `order` and `status` = `active` is expected to be complete enough to be executed. A proposal, a plan or an order item with `status` = `draft` may be incomplete, and the Receiver is not expected to execute it.
 
