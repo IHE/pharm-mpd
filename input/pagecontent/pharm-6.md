@@ -23,18 +23,18 @@ This transaction does not cover:
 
 <a name="why-notification"> </a>
 
-#### X:Y.Z.1.1 Why a `subscription-notification` Bundle?
+#### X:Y.Z.1.1 Use of the `subscription-notification` Bundle
 
-A `subscription-notification` `Bundle` can look like more than sending a prescription needs. It is in fact the simplest way FHIR offers to say "here is an event you are expected to receive":
-* **It expresses an agreement, not extra machinery.** The Bundle means that a subscription exists, and it is usually implicit: the Receiver has agreed, by configuration or by contract, to receive the orders addressed to it. No `Subscription` resource has to be created or managed. The `SubscriptionStatus` entry only says which event this is and which order it is about.
-* **It is the envelope of HL7 COW.** [Clinical Order Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/) uses this Bundle for clinical orders in general, not only medication. Following it gives implementers one pattern for all orders. It also allows the fulfillment step, with a fulfillment `Task`, to be added later without changing how orders are sent.
-* **It carries change over time.** An order is created, updated, put on hold and cancelled. Each change is one more notification of the same order, with the same identifiers. This is what the envelope is designed for.
-* **It keeps the order and its context together.** The patient, the prescriber and the medication can travel with the order, each included once, so the Receiver can act without calling back the Placer.
-* **It scales with the deployment.** The same content works point-to-point, through a hub that forwards orders, with several Receivers, or with an explicit subscription when a Receiver wants to choose what it receives.
+The Order Bundle Option conveys an order as a `subscription-notification` `Bundle`: an event that the Receiver has agreed to receive. This has the following properties:
+* **Implicit subscription.** The Bundle means that a subscription exists, and it is usually implicit: the Receiver has agreed, by configuration or by contract, to receive the orders addressed to it. No `Subscription` resource has to be created or managed. The `SubscriptionStatus` entry only says which event this is and which order it is about.
+* **Alignment with HL7 COW.** [Clinical Order Workflows](https://build.fhir.org/ig/HL7/fhir-cow-ig/) uses this Bundle for clinical orders in general, not only medication. Following it gives implementers one pattern for all orders. It also allows the fulfillment step, with a fulfillment `Task`, to be added later without changing how orders are sent.
+* **Changes over time.** An order is created, updated, put on hold and cancelled. Each change is one more notification of the same order, with the same identifiers.
+* **Order and context together.** The patient, the prescriber and the medication can travel with the order, each included once, so the Receiver can act without calling back the Placer.
+* **Independence from the deployment.** The same content works point-to-point, through a hub that forwards orders, with several Receivers, or with an explicit subscription when a Receiver wants to choose what it receives.
 
-The overhead is one `SubscriptionStatus` entry and a `fullUrl` per entry.
+The additional content is one `SubscriptionStatus` entry and a `fullUrl` per entry.
 
-Other approaches may come to mind. They are not options of this transaction, but implementers may meet them or consider them, so Table X:Y.Z.1-1 says where each one fits and what to know before using it to submit orders. Some of them are not adequate for submitting orders at all: they are designed for another purpose, and using them for orders would leave the Receiver without the information or the freedom it needs to act. Sending each order item with its own RESTful `create` is not in the table: it is the [Single Order Option](#single-order-option), with which an order with several items arrives in parts.
+Table X:Y.Z.1-1 lists other approaches that implementers may consider. They are not options of this transaction. For each, the table gives where it fits and what to know before using it to submit orders. Some are not adequate for submitting orders, because they are designed for another purpose. Sending each order item with its own RESTful `create` is not in the table: it is the [Single Order Option](#single-order-option), with which an order with several items arrives in parts.
 
 **Table X:Y.Z.1-1: Other approaches to submitting an order**
 
