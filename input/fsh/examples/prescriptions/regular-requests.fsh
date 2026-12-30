@@ -3,6 +3,11 @@ InstanceOf: IHEMedicationOrder
 Usage: #example
 Description: "A prescription/request with one medication and changing dosaging. Uses 'actionable' tag. Cefuroxime sodium."
 
+* insert CefuroximeSingleLineOrder
+
+
+RuleSet: CefuroximeSingleLineOrder
+
 * meta.tag = http://terminology.hl7.org/CodeSystem/common-tags#actionable
 * identifier.value = "10-123EP"  // prescription line identifier if exists
 * status = #active

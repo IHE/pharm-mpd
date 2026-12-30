@@ -18,7 +18,7 @@ To achieve this, IHE has sought to:
 
 <a name="actors-and-transactions"> </a>
 
-### Transaction Descriptions
+## Transaction Descriptions
 
 The transactions in this profile are summarized in the [Actors and Transactions page](actors-transactions.html).
 
