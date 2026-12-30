@@ -25,3 +25,13 @@ Thumbs.db
 
 
 .vscode/
+
+# IG Publisher scripts: not kept in the repository (get them from HL7/ig-publisher-scripts)
+/_build.bat
+/_build.sh
+/_gencontinuous.bat
+/_gencontinuous.sh
+/_genonce.bat
+/_genonce.sh
+/_updatePublisher.bat
+/_updatePublisher.sh
